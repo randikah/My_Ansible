@@ -1,0 +1,26 @@
+---
+- name: DBserver setup
+  hosts: dbservers
+  become: yes
+  tasks:
+    - name: Installing Mariadb-server
+      ansible.builtin.yum:
+        name: mariadb-server
+        state: present
+
+    - name : Install pymsql
+      ansible.builtin.yum:
+        name : python3-PyMySQL
+        state: present
+
+    - name: Strat Mariadb Service
+      ansible.builtin.service:
+        name: mariadb
+        state: started
+        enabled: yes
+
+    - name: Create a new database with name 'accounts'
+      mysql_db:
+        name: accounts
+        state: present 
+        login_unix_socket: /var/lib/mysql/mysql.sock
